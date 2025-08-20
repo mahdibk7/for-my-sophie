@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>For My Sophie ❤️</title>
+  <style>
+    :root {
+      --bg1: #ffdde1;
+      --bg2: #ee9ca7;
+      --ink: #4a2c2a;
+      --card: #ffffff;
+      --accent: #ec407a;
+      --accent-soft: #fff0f5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100svh;
+      margin: 0;
+      color: var(--ink);
+      padding: 16px;
+      padding-left: calc(env(safe-area-inset-left) + 16px);
+      padding-right: calc(env(safe-area-inset-right) + 16px);
+      padding-top: calc(env(safe-area-inset-top) + 16px);
+      padding-bottom: calc(env(safe-area-inset-bottom) + 84px);
+      overflow-x: hidden;
+    }
+    h1 {
+      font-size: clamp(1.6rem, 4.5vw, 2.2rem);
+      margin: 8px 0 4px;
+      text-align: center;
+      z-index: 2;
+    }
+    p.lead { margin: 0 0 10px; text-align: center; z-index: 2; }
+    .envelopes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      max-width: 720px;
+      z-index: 2;
+    }
+    @media (min-width: 680px) {
+      .envelopes { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    }
+    button {
+      background: var(--accent-soft);
+      border: 2px solid #ffb6c1;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      width: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:active { transform: scale(0.98); }
+    button:hover { background: #ffe4e9; }
+    #messageBox {
+      margin-top: 16px;
+      padding: clamp(14px, 3.5vw, 22px);
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+      width: 100%;
+      max-width: 760px;
+      text-align: center;
+      font-size: clamp(1.05rem, 2.8vw, 1.25rem);
+      z-index: 2;
+    }
+    #secretBox {
+      margin-top: 18px;
+      padding: clamp(16px, 3.5vw, 26px);
+      background: #fff0f9;
+      border: 3px dashed var(--accent);
+      border-radius: 22px;
+      box-shadow: 0 0 20px rgba(236,64,122,0.7), 0 0 36px rgba(236,64,122,0.4);
+      width: 100%;
+      max-width: 760px;
+      text-align: center;
+      font-size: clamp(1.1rem, 3.2vw, 1.35rem);
+      font-style: italic;
+      display: none;
+      z-index: 2;
+      animation: glow 2s infinite alternate, fadeIn 450ms ease;
+    }
+    @keyframes glow {
+      from { box-shadow: 0 0 14px rgba(236,64,122,0.5), 0 0 28px rgba(236,64,122,0.35); }
+      to { box-shadow: 0 0 24px rgba(236,64,122,0.9), 0 0 48px rgba(236,64,122,0.6); }
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .sticky-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      padding: 10px 16px calc(env(safe-area-inset-bottom) + 10px);
+      background: rgba(255, 240, 245, 0.85);
+      backdrop-filter: blur(6px);
+      display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+      z-index: 3;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+    }
+    .sticky-bar button { max-width: 200px; }
+    audio { display: none; }
+    .heart {
+      position: absolute;
+      bottom: -50px;
+      color: #ff4d6d;
+      font-size: 22px;
+      animation: floatUp 8s linear forwards;
+      opacity: 0.7;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0.7; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-115vh) scale(1.4); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .heart { display: none; }
+      #secretBox { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <h1>For My Sophie ❤️</h1>
+  <p class="lead">Open an envelope whenever you need love.</p>
+
+  <div class="envelopes" role="group" aria-label="Love note categories">
+    <button onclick="showMessage('miss')">When you miss me</button>
+    <button onclick="showMessage('sad')">When you feel sad</button>
+    <button onclick="showMessage('happy')">When you feel happy</button>
+    <button onclick="showMessage('tired')">When you feel tired</button>
+    <button onclick="showMessage('head')">When your head hurts</button>
+    <button onclick="showMessage('belly')">When your belly hurts</button>
+    <button onclick="showMessage('irritated')">When you feel irritated</button>
+    <button onclick="showMessage('random')">Random Surprise ✨</button>
+  </div>
+
+  <div id="messageBox" aria-live="polite">💌 Your message will appear here 💌</div>
+
+  <div id="secretBox">🎉 Secret Letter Unlocked 🎉<br><br>
+    My Sophie, my tiny cute little baby, my skinny princess — you are my forever. No words will ever be enough to show how much I love you. Face card valid, body snatched, soul unmatched. You’re the most beautiful girl in the universe, inside and out. I will spend my whole life loving you. ❤️ — Mahdi
+  </div>
+
+  <div class="sticky-bar">
+    <button onclick="toggleMusic()">🎶 Play / Pause Music</button>
+    <button onclick="scrollToTop()">⬆️ Back to Top</button>
+  </div>
+
+  <audio id="bgMusic" preload="none" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_62a8a4b7b9.mp3?filename=romantic-piano-11269.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    let openedCount = 0;
+    const unlockAfter = 5;
+    const messages = {
+      miss: [
+        "I miss you every second, my tiny cute little baby ❤️",
+        "Distance means nothing because you’re always in my heart, skinny princess 💕",
+        "I can’t wait to hold you again, tiniest baby in the whole universe 💖",
+        "Face card valid, body snatched — I’m so lucky you’re mine."
+      ],
+      sad: [
+        "It’s okay to feel sad, my love. Remember, you are my sunshine ☀️",
+        "I’m hugging you tight in my thoughts, my tiniest baby 💕",
+        "Your smile is my favourite thing in the world. Never forget that. ❤️",
+        "Even in sadness, you’re the most beautiful soul I know."
+      ],
+      happy: [
+        "Your happiness is my happiness, my love 💖",
+        "Seeing you happy makes my world brighter than the sun ✨",
+        "My skinny princess, when you smile the universe stops to stare 💕",
+        "Keep shining, my face card valid queen 🌹"
+      ],
+      tired: [
+        "Rest your pretty head, my tiny cute little baby 😴",
+        "Close your eyes and dream of us together, my love 💕",
+        "You work so hard, my skinny princess. I’m proud of you ❤️",
+        "Even when you’re tired, you’re the most beautiful soul in my world."
+      ],
+      head: [
+        "I wish I could massage your head right now, my tiniest baby 💕",
+        "Rest and breathe, my love. I’m always with you ❤️",
+        "Drink some water, close your eyes, and imagine me holding you 💖",
+        "Even pain can’t dull your beauty, my skinny princess."
+      ],
+      belly: [
+        "I wish I could take the pain away, my tiny cute little baby 💕",
+        "Lay down and rest, my love. I’m sending you healing hugs 🤗",
+        "You’re so strong, even when your belly hurts. I’m proud of you ❤️",
+        "My skinny princess, I’ll always take care of you in every way."
+      ],
+      irritated: [
+        "Breathe, my love. You’re still my tiniest baby in the whole universe 💕",
+        "Even when you’re irritated, I love you endlessly ❤️",
+        "Face card valid, body snatched — even on your worst days ✨",
+        "You’ll always be my tiny cute little baby, no matter what. 💖"
+      ],
+      random: [
+        "You’re my forever, Sophie. I love you more than words can ever say ❤️",
+        "My skinny princess, tiniest baby, you are my whole world 💕",
+        "Face card valid, body snatched — and forever mine ✨",
+        "Every day with you is my favourite day. I love you, tiny cute little baby 💖"
+      ]
+    };
+    function showMessage(type) {
+      const box = document.getElementById('messageBox');
+      const arr = messages[type];
+      const randomIndex = Math.floor(Math.random() * arr.length);
+      box.textContent = arr[randomIndex];
+      openedCount++;
+      if (openedCount >= unlockAfter) {
+        document.getElementById('secretBox').style.display = 'block';
+      }
+    }
+    function toggleMusic() {
+      const music = document.getElementById('bgMusic');
+      if (music.paused) { music.play(); } else { music.pause(); }
+    }
+    function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    const isSmall = window.matchMedia('(max-width: 480px)').matches;
+    const HEART_INTERVAL = isSmall ? 1200 : 800;
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (18 + Math.random() * 18) + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8500);
+    }
+    let heartTimer = setInterval(createHeart, HEART_INTERVAL);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { clearInterval(heartTimer); }
+      else { heartTimer = setInterval(createHeart, HEART_INTERVAL); }
+    });
+  </script>
+</body>
+</html>
